@@ -217,8 +217,9 @@ const Meeting = () => {
         <iframe
           src={authURL}
           className="w-full h-[100vh] border-none"
-          allow="camera; microphone; display-capture"
-          sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals"
+          allow="camera; microphone; display-capture; fullscreen; autoplay; picture-in-picture; clipboard-write; screen-wake-lock"
+          allowFullScreen
+          sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-storage-access-by-user-activation"
           onError={() => setLoadingState("errored")}
           onLoad={() => setLoadingState("loaded")}
         />
