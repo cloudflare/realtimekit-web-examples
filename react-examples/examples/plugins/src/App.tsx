@@ -14,7 +14,9 @@ function createPluginIframe(): HTMLIFrameElement {
   iframe.style.width = '100%';
   iframe.style.height = '100%';
   iframe.style.border = 'none';
-  iframe.allow = 'camera; microphone';
+  iframe.allow =
+    'camera; microphone; fullscreen; autoplay; picture-in-picture; clipboard-write';
+  iframe.allowFullscreen = true;
   return iframe;
 }
 
