@@ -12,10 +12,10 @@
     "deploy:production": "pnpm build && wrangler deploy --env production"
   },
   "dependencies": {
-    "@cloudflare/realtimekit": "^2.0.0",
-    "@cloudflare/realtimekit-ui": "^2.0.0",
-    "@cloudflare/realtimekit-react-ui": "^2.0.0",
-    "@cloudflare/realtimekit-react": "^2.0.0",
+    "@cloudflare/realtimekit": "^2.2.0",
+    "@cloudflare/realtimekit-ui": "^2.2.0",
+    "@cloudflare/realtimekit-react-ui": "^2.2.0",
+    "@cloudflare/realtimekit-react": "^2.2.0",
     "@cloudflare/realtimekit-recording-sdk": "0.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

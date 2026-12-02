@@ -20,8 +20,8 @@ allowBuilds:
   'workerd@1.20250718.0': true
   'workerd@1.20250924.0': true
 minimumReleaseAgeExclude:
-  - '@cloudflare/realtimekit-angular-ui@2.1.0'
-  - '@cloudflare/realtimekit-react-ui@2.1.0'
-  - '@cloudflare/realtimekit-react@2.1.0'
-  - '@cloudflare/realtimekit-ui@2.1.0'
-  - '@cloudflare/realtimekit@2.1.0'
+  - '@cloudflare/realtimekit-angular-ui@2.2.0'
+  - '@cloudflare/realtimekit-react-ui@2.2.0'
+  - '@cloudflare/realtimekit-react@2.2.0'
+  - '@cloudflare/realtimekit-ui@2.2.0'
+  - '@cloudflare/realtimekit@2.2.0'
