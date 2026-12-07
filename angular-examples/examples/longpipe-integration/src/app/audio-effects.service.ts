@@ -97,7 +97,12 @@ export class AudioEffectsService implements OnDestroy {
     this.denoisedTrack = denoisedTrack;
 
     await denoiser.ready;
+    // Stop if noise removal was turned off, or the microphone changed, while the model was loading
     if (this.denoiser !== denoiser) return;
+    if (!this.denoise) {
+      this.stopDenoiser();
+      return;
+    }
 
     // enableAudio(track) does nothing while audio is already enabled,
     // so turn audio off first and then turn it on with the Longpipe track.

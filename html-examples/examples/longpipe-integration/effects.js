@@ -56,6 +56,9 @@ export function createVideoEffects(meeting) {
       console.log('[longpipe] ready', await currentPipeline.ready);
     } catch (e) {
       console.warn('[longpipe] failed to start', e);
+      // Keep the SDK's own camera track instead of publishing a failed pipeline
+      if (pipeline === currentPipeline) stopEffects();
+      return;
     }
     if (pipeline !== currentPipeline) return;
 

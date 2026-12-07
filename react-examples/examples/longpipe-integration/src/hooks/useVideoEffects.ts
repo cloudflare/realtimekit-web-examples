@@ -84,6 +84,9 @@ export function useVideoEffects(meeting: RealtimeKitClient | undefined) {
         await currentPipeline.ready;
       } catch (cause) {
         console.warn('[longpipe] failed to start', cause);
+        // Keep the SDK's own camera track instead of publishing a failed pipeline
+        if (pipelineRef.current === currentPipeline) stopEffects();
+        return;
       }
       if (pipelineRef.current !== currentPipeline) return;
 

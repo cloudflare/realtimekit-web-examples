@@ -70,7 +70,12 @@ export function useAudioEffects(meeting: RealtimeKitClient | undefined) {
       denoisedTrack = currentDenoiser.outputTrack;
 
       await currentDenoiser.ready;
+      // Stop if noise removal was turned off, or the microphone changed, while the model was loading
       if (denoiser !== currentDenoiser) return;
+      if (!denoiseRef.current) {
+        stopDenoiser();
+        return;
+      }
 
       // enableAudio(track) does nothing while audio is already enabled,
       // so turn audio off first and then turn it on with the Longpipe track.

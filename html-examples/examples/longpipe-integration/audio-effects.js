@@ -62,7 +62,12 @@ export function createAudioEffects(meeting) {
     denoisedTrack = currentDenoiser.outputTrack;
 
     console.log('[longpipe audio] denoising', await currentDenoiser.ready);
+    // Stop if noise removal was turned off, or the microphone changed, while the model was loading
     if (denoiser !== currentDenoiser) return;
+    if (!denoise) {
+      stopDenoiser();
+      return;
+    }
 
     // enableAudio(track) does nothing while audio is already enabled,
     // so turn audio off first and then turn it on with the Longpipe track.

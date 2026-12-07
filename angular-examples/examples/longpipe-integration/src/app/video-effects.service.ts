@@ -112,6 +112,9 @@ export class VideoEffectsService implements OnDestroy {
       await pipeline.ready;
     } catch (cause) {
       console.warn('[longpipe] failed to start', cause);
+      // Keep the SDK's own camera track instead of publishing a failed pipeline
+      if (this.pipeline === pipeline) this.stopEffects();
+      return;
     }
     if (this.pipeline !== pipeline) return;
 
