@@ -1,0 +1,12 @@
+<rtk-meeting
+  #meetingUI
+  [showSetupScreen]="true"
+  (rtkStatesUpdate)="handleMeetingStateChange($event.detail)"
+></rtk-meeting>
+
+<app-effects-dialog
+  *ngIf="meeting as currentMeeting"
+  [meeting]="currentMeeting"
+  [open]="effectsOpen"
+  (closed)="closeDialog()"
+></app-effects-dialog>

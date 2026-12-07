@@ -1,0 +1,183 @@
+<dialog
+  #dialog
+  class="effects-dialog"
+  aria-labelledby="effects-title"
+  (close)="closeDialog()"
+  (click)="handleDialogClick($event)"
+>
+  <div class="effects-content">
+    <header class="effects-header">
+      <div>
+        <h2 id="effects-title">Effects</h2>
+        <p *ngIf="hasAnyAccess">Changes apply as soon as you choose.</p>
+      </div>
+      <button
+        type="button"
+        class="effects-close"
+        aria-label="Close"
+        (click)="closeDialog()"
+      >
+        &times;
+      </button>
+    </header>
+
+    <div class="effects-layout">
+      <div class="effects-column">
+        <p *ngIf="videoAccessMessage" class="effects-notice">
+          {{ videoAccessMessage }}
+        </p>
+        <p *ngIf="audioAccessMessage" class="effects-notice">
+          {{ audioAccessMessage }}
+        </p>
+
+        <div *ngIf="!videoAccessMessage" class="effects-preview">
+          <video
+            autoplay
+            playsinline
+            [muted]="true"
+            [hidden]="!videoEnabled"
+            [srcObject]="previewStream"
+          ></video>
+          <div *ngIf="!videoEnabled" class="effects-camera-off">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="6.5" width="12.5" height="11" rx="1.5" />
+              <path d="M15.5 10.5l5-3v9l-5-3" />
+              <path d="M4 4l14 16" />
+            </svg>
+            <p>
+              Your camera is off. Turn it on to see your effect. Everyone in the
+              meeting will see you too.
+            </p>
+            <button
+              type="button"
+              class="effects-camera-on"
+              (click)="turnOnCamera()"
+            >
+              Turn on camera
+            </button>
+          </div>
+        </div>
+
+        <ng-container *ngIf="hasAnyAccess">
+          <p class="effects-section-title">Enhancements</p>
+          <div class="effects-toggles">
+            <ng-container *ngIf="!videoAccessMessage">
+              <label class="effects-toggle">
+                <span>
+                  <strong>Touch up</strong>
+                  <small>Smooths skin and keeps natural texture</small>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  class="effects-switch"
+                  [checked]="touchup.enabled"
+                  (change)="setTouchupEnabled($event)"
+                />
+              </label>
+              <label *ngIf="touchup.enabled" class="effects-toggle">
+                <span><small>Touch up strength</small></span>
+                <input
+                  type="range"
+                  class="effects-slider"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  [value]="touchup.strength"
+                  (input)="setTouchupStrength($event)"
+                />
+              </label>
+              <label class="effects-toggle">
+                <span>
+                  <strong>Auto-frame</strong>
+                  <small>Crops and zooms to keep you in frame</small>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  class="effects-switch"
+                  [checked]="reframe"
+                  (change)="setReframe($event)"
+                />
+              </label>
+            </ng-container>
+            <label *ngIf="!audioAccessMessage" class="effects-toggle">
+              <span>
+                <strong>Noise removal</strong>
+                <small>Removes background noise from your microphone</small>
+              </span>
+              <input
+                type="checkbox"
+                role="switch"
+                class="effects-switch"
+                [checked]="denoise"
+                (change)="setDenoise($event)"
+              />
+            </label>
+          </div>
+        </ng-container>
+      </div>
+
+      <div *ngIf="!videoAccessMessage" class="effects-column">
+        <p class="effects-section-title">Effects</p>
+        <div class="effects-list">
+          <button
+            type="button"
+            class="effect-option effect-none"
+            aria-label="None"
+            [attr.aria-pressed]="background === 'none'"
+            (click)="selectBackground('none')"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M5.6 5.6l12.8 12.8" />
+            </svg>
+            <span class="effect-label">None</span>
+          </button>
+          <button
+            type="button"
+            class="effect-option effect-blur"
+            aria-label="Blur"
+            [attr.aria-pressed]="background === 'blur'"
+            (click)="selectBackground('blur')"
+          >
+            <span class="effect-label">Blur</span>
+          </button>
+        </div>
+
+        <p class="effects-section-title">Backgrounds</p>
+        <div class="backgrounds-list">
+          <button
+            *ngFor="let url of backgrounds; let index = index"
+            type="button"
+            class="effect-option effect-background"
+            [attr.aria-label]="'Background ' + (index + 1)"
+            [attr.aria-pressed]="background === url"
+            [style.background-image]="backgroundImage(url)"
+            (click)="selectBackground(url)"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

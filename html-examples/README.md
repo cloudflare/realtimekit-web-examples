@@ -13,6 +13,7 @@ Here are the list of available examples at the moment.
 5. [Create Your Own UI](./examples/create-your-own-ui/)
 6. [With UI Addons](./examples/with-ui-addons/)
 7. [Manual Subscription](./examples/manual-subscription/)
+8. [Longpipe Media Effects](./examples/longpipe-integration/)
 
 ## Usage
 

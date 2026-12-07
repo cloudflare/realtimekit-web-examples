@@ -27,6 +27,7 @@ Here are the list of available examples at the moment.
 5. [Chat](./examples/chat/)
 6. [Live Auction App](./examples/live-auction/)
 7. [Noise Cancellation](./examples/with-noise-cancellation/)
+8. [Longpipe Media Effects](./examples/longpipe-integration/)
 
 ## Usage
 
