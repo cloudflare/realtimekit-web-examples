@@ -2,7 +2,7 @@
 
 ## OVERVIEW
 
-5 Angular example apps demonstrating Cloudflare RealtimeKit. Deployed as a single Cloudflare Worker, same sub-path pattern as react-examples.
+6 Angular example apps demonstrating Cloudflare RealtimeKit. Deployed as a single Cloudflare Worker, same sub-path pattern as react-examples.
 
 ## STRUCTURE
 
@@ -13,6 +13,7 @@ angular-examples/
 │   ├── create-your-own-ui/    # Full custom Angular UI with services, sidebar, setup screen
 │   ├── with-noise-cancellation/ # Default UI + automatic noise cancellation after init
 │   ├── manual-subscription/   # Select participant streams to receive
+│   ├── longpipe-integration/ # Default UI + Longpipe (third party) video effects and noise removal with an effects dialog
 │   └── with-video-transformer/ # Default UI + background blur via realtimekit-ui-addons
 ├── update-cloudflare-realtime-deps.sh
 ├── postbuild.sh
@@ -35,6 +36,7 @@ angular-examples/
 - `@cloudflare/realtimekit-ui` — underlying web components (loaded via `@cloudflare/realtimekit-angular-ui`)
 - `@cloudflare/realtimekit-noise-cancellation` — `with-noise-cancellation`; default `autoManage: true`, initialized without awaiting after attaching the meeting UI
 - `@cloudflare/realtimekit-ui-addons` — background transformer (`with-video-transformer` only)
+- `longpipe` — third-party media effects (`longpipe-integration` only); `VideoEffectsService` (`EffectsPipeline`) and `AudioEffectsService` (`AudioDenoiser`) run clones of the raw tracks through Longpipe and publish with `meeting.self.enableVideo(track)` / `enableAudio(track)`
 
 ## ANTI-PATTERNS
 

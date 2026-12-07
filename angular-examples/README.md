@@ -28,6 +28,7 @@ Here are the list of available examples at the moment.
 3. [Using Background Transformer to modify your background](./examples/with-video-transformer/)
 4. [Create Your Own UI](./examples/create-your-own-ui/)
 5. [Manual Subscription](./examples/manual-subscription/)
+6. [Longpipe Media Effects](./examples/longpipe-integration/)
 
 ## Usage
 

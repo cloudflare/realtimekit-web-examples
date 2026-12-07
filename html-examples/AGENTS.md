@@ -2,7 +2,7 @@
 
 ## OVERVIEW
 
-7 vanilla HTML/JS/CSS example apps for Cloudflare RealtimeKit. No framework. Deployed as a single Cloudflare Worker.
+8 vanilla HTML/JS/CSS example apps for Cloudflare RealtimeKit. No framework. Deployed as a single Cloudflare Worker.
 
 ## STRUCTURE
 
@@ -14,6 +14,7 @@ html-examples/
 │   │   └── components/              # 18 component files (.js + .html templates)
 │   ├── with-noise-cancellation/     # Default UI + automatic noise cancellation after init
 │   ├── manual-subscription/         # Select participant streams to receive
+│   ├── longpipe-integration/ # Default UI + Longpipe (third party) video effects and noise removal with an effects dialog
 │   ├── with-background-transformer/ # Headless background blur integration
 │   ├── background-transformer-ui/   # Background blur with UI controls (blur vs. image toggle)
 │   └── with-ui-addons/              # Default UI + @cloudflare/realtimekit-ui-addons widgets
@@ -29,6 +30,7 @@ html-examples/
 |------|----------|-------|
 | Minimal no-framework integration | `default-meeting-ui/` | HTML file + web component; understand before building custom |
 | Noise cancellation | `with-noise-cancellation/` | Dynamically imports `@cloudflare/realtimekit-noise-cancellation@0.1.0` after attaching the meeting UI; default `autoManage: true` enables processing without delaying join |
+| Third-party media effects (Longpipe) | `longpipe-integration/` | `effects.js` (video) and `audio-effects.js` (noise removal) run clones of the raw tracks through Longpipe and publish with `meeting.self.enableVideo(track)` / `enableAudio(track)`; `media-access.js` mirrors when the UI Kit hides the camera and mic toggles; RealtimeKit CDN imports and `import.meta.env.VITE_BASE_URL` stay in `index.html` because the build scripts only rewrite `*.html` |
 | Full custom UI without a framework | `create-your-own-ui/` | Best reference; hand-rolled store, custom setup/control/sidebar |
 | Background blur headless | `with-background-transformer/` | API-only; no custom UI |
 | Background blur with controls | `background-transformer-ui/` | Adds toggle UI over `with-background-transformer` pattern |

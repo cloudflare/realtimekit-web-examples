@@ -204,6 +204,67 @@ importers:
         specifier: ~4.8.2
         version: 4.8.4
 
+  angular-examples/examples/longpipe-integration:
+    dependencies:
+      '@angular/animations':
+        specifier: ^15.0.0
+        version: 15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))
+      '@angular/common':
+        specifier: ^15.0.0
+        version: 15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))(rxjs@7.5.7)
+      '@angular/compiler':
+        specifier: ^15.0.0
+        version: 15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))
+      '@angular/core':
+        specifier: ^15.0.0
+        version: 15.2.10(rxjs@7.5.7)(zone.js@0.12.0)
+      '@angular/platform-browser':
+        specifier: ^15.0.0
+        version: 15.2.10(@angular/animations@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0)))(@angular/common@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))(rxjs@7.5.7))(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))
+      '@angular/platform-browser-dynamic':
+        specifier: ^15.0.0
+        version: 15.2.10(@angular/common@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))(rxjs@7.5.7))(@angular/compiler@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0)))(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))(@angular/platform-browser@15.2.10(@angular/animations@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0)))(@angular/common@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))(rxjs@7.5.7))(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0)))
+      '@cloudflare/realtimekit':
+        specifier: ^2.2.0
+        version: 2.2.0
+      '@cloudflare/realtimekit-angular-ui':
+        specifier: ^2.2.0
+        version: 2.2.0(@angular/common@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))(rxjs@7.5.7))(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0))
+      '@cloudflare/realtimekit-ui':
+        specifier: ^2.2.0
+        version: 2.2.0
+      '@cloudflare/realtimekit-ui-addons':
+        specifier: ^0.2.0
+        version: 0.2.0(@cloudflare/realtimekit-ui@2.2.0)(@cloudflare/realtimekit@2.2.0)
+      longpipe:
+        specifier: 0.0.27
+        version: 0.0.27
+      rxjs:
+        specifier: ~7.5.0
+        version: 7.5.7
+      tslib:
+        specifier: ^2.3.0
+        version: 2.9.1
+      zone.js:
+        specifier: ~0.12.0
+        version: 0.12.0
+    devDependencies:
+      '@angular-devkit/build-angular':
+        specifier: ^15.0.4
+        version: 15.2.11(@angular/compiler-cli@15.2.10(@angular/compiler@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0)))(supports-color@10.2.2)(typescript@4.8.4))(debug@4.4.3(supports-color@10.2.2))(karma@6.4.4(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2))(lightningcss@1.30.1)(supports-color@10.2.2)(tailwindcss@3.4.19)(typescript@4.8.4)
+      '@angular/cli':
+        specifier: ~15.0.4
+        version: 15.0.5(chokidar@3.6.0)(supports-color@10.2.2)
+      '@angular/compiler-cli':
+        specifier: ^15.0.0
+        version: 15.2.10(@angular/compiler@15.2.10(@angular/core@15.2.10(rxjs@7.5.7)(zone.js@0.12.0)))(supports-color@10.2.2)(typescript@4.8.4)
+      '@types/node':
+        specifier: ^18.0.0
+        version: 18.19.130
+      typescript:
+        specifier: ~4.8.2
+        version: 4.8.4
+
   angular-examples/examples/manual-subscription:
     dependencies:
       '@angular/animations':
@@ -1159,6 +1220,49 @@ importers:
       vite:
         specifier: ^4.4.5
         version: 4.5.14(@types/node@22.20.5)(less@4.1.3)(lightningcss@1.30.1)(sass@1.58.1)(terser@5.51.2)
+
+  react-examples/examples/longpipe-integration:
+    dependencies:
+      '@cloudflare/realtimekit':
+        specifier: ^2.2.0
+        version: 2.2.0
+      '@cloudflare/realtimekit-react':
+        specifier: ^2.2.0
+        version: 2.2.0(react@18.3.1)
+      '@cloudflare/realtimekit-react-ui':
+        specifier: ^2.2.0
+        version: 2.2.0
+      '@cloudflare/realtimekit-ui':
+        specifier: ^2.2.0
+        version: 2.2.0
+      '@cloudflare/realtimekit-ui-addons':
+        specifier: ^0.2.0
+        version: 0.2.0(@cloudflare/realtimekit-ui@2.2.0)(@cloudflare/realtimekit@2.2.0)
+      longpipe:
+        specifier: 0.0.27
+        version: 0.0.27
+      react:
+        specifier: ^18.2.0
+        version: 18.3.1
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.3.1(react@18.3.1)
+    devDependencies:
+      '@types/react':
+        specifier: ^18.0.24
+        version: 18.3.31
+      '@types/react-dom':
+        specifier: ^18.0.8
+        version: 18.3.7(@types/react@18.3.31)
+      '@vitejs/plugin-react':
+        specifier: ^2.2.0
+        version: 2.2.0(supports-color@10.2.2)(vite@3.2.11(@types/node@22.20.5)(less@4.1.3)(sass@1.58.1)(terser@5.51.2))
+      typescript:
+        specifier: ^4.6.4
+        version: 4.8.4
+      vite:
+        specifier: ^3.2.3
+        version: 3.2.11(@types/node@22.20.5)(less@4.1.3)(sass@1.58.1)(terser@5.51.2)
 
   react-examples/examples/manual-subscription:
     dependencies:
@@ -7085,6 +7189,9 @@ packages:
     resolution: {integrity: sha512-1somDdy9sChrr9/f4UlzhdaGfDR2c/SaD2a4T7qEkG4jTS57/B3qmnjLYePwQ8cqWnUHZI0iAKxMBpCZICiZ2g==}
     engines: {node: '>=8.0'}
 
+  longpipe@0.0.27:
+    resolution: {integrity: sha512-blmaRFTk8dI89u3nmU2tudtV9Cm/7BIZ6a0HydFP7p5VTvny4tIoQoPRkWlOFuZ4hQ5Qm2uKdV+lbDvaqgCrzA==}
+
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
@@ -9368,13 +9475,6 @@ snapshots:
       '@jridgewell/gen-mapping': 0.3.13
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@angular-devkit/architect@0.1500.5(chokidar@3.5.3)':
-    dependencies:
-      '@angular-devkit/core': 15.0.5(chokidar@3.5.3)
-      rxjs: 6.6.7
-    transitivePeerDependencies:
-      - chokidar
-
   '@angular-devkit/architect@0.1500.5(chokidar@3.6.0)':
     dependencies:
       '@angular-devkit/core': 15.0.5(chokidar@3.6.0)
@@ -9545,9 +9645,9 @@ snapshots:
 
   '@angular/cli@15.0.5(chokidar@3.5.3)(supports-color@10.2.2)':
     dependencies:
-      '@angular-devkit/architect': 0.1500.5(chokidar@3.5.3)
-      '@angular-devkit/core': 15.0.5(chokidar@3.5.3)
-      '@angular-devkit/schematics': 15.0.5(chokidar@3.5.3)
+      '@angular-devkit/architect': 0.1500.5(chokidar@3.6.0)
+      '@angular-devkit/core': 15.0.5(chokidar@3.6.0)
+      '@angular-devkit/schematics': 15.0.5(chokidar@3.6.0)
       '@schematics/angular': 15.0.5(chokidar@3.5.3)
       '@yarnpkg/lockfile': 1.1.0
       ansi-colors: 4.1.3
@@ -11642,7 +11742,7 @@ snapshots:
 
   '@schematics/angular@15.0.5(chokidar@3.5.3)':
     dependencies:
-      '@angular-devkit/core': 15.0.5(chokidar@3.5.3)
+      '@angular-devkit/core': 15.0.5(chokidar@3.6.0)
       '@angular-devkit/schematics': 15.0.5(chokidar@3.5.3)
       jsonc-parser: 3.2.0
     transitivePeerDependencies:
@@ -14825,6 +14925,8 @@ snapshots:
       streamroller: 3.1.5(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
+
+  longpipe@0.0.27: {}
 
   loose-envify@1.4.0:
     dependencies:
