@@ -8,6 +8,7 @@ export function createAudioEffects(meeting) {
   let micTrack;
   let denoisedTrack;
   let publishing = false;
+  let applyAgain = false;
 
   function stopDenoiser() {
     denoiser?.destroy();
@@ -22,9 +23,22 @@ export function createAudioEffects(meeting) {
     // Wait for that call to finish before calling them again.
     await new Promise((resolve) => setTimeout(resolve));
 
-    // Ignore the audioUpdate events caused by our own disableAudio/enableAudio below
-    if (publishing) return;
+    // Do not start a second track swap while one is running
+    if (publishing) {
+      applyAgain = true;
+      return;
+    }
 
+    await syncAudioTrack();
+
+    // A toggle or audioUpdate arrived during the track swap: check the result once more
+    if (applyAgain) {
+      applyAgain = false;
+      await applyEffects();
+    }
+  }
+
+  async function syncAudioTrack() {
     const { audioEnabled, rawAudioTrack, audioTrack } = meeting.self;
 
     if (!audioEnabled) {

@@ -12,6 +12,7 @@ export class AudioEffectsService implements OnDestroy {
   private micTrack: MediaStreamTrack | undefined;
   private denoisedTrack: MediaStreamTrack | undefined;
   private publishing = false;
+  private applyAgain = false;
 
   denoise = false;
 
@@ -55,9 +56,24 @@ export class AudioEffectsService implements OnDestroy {
     // Wait for that call to finish before calling them again.
     await new Promise((resolve) => setTimeout(resolve));
 
+    // Do not start a second track swap while one is running
+    if (this.publishing) {
+      this.applyAgain = true;
+      return;
+    }
+
+    await this.syncAudioTrack();
+
+    // A toggle or audioUpdate arrived during the track swap: check the result once more
+    if (this.applyAgain) {
+      this.applyAgain = false;
+      await this.applyEffects();
+    }
+  }
+
+  private async syncAudioTrack(): Promise<void> {
     const meeting = this.meeting;
-    // Ignore the audioUpdate events caused by our own disableAudio/enableAudio below
-    if (!meeting || this.publishing) return;
+    if (!meeting) return;
 
     const { audioEnabled, rawAudioTrack, audioTrack } = meeting.self;
 

@@ -16,6 +16,7 @@ export function useAudioEffects(meeting: RealtimeKitClient | undefined) {
     let micTrack: MediaStreamTrack | undefined;
     let denoisedTrack: MediaStreamTrack | undefined;
     let publishing = false;
+    let applyAgain = false;
 
     const stopDenoiser = () => {
       denoiser?.destroy();
@@ -25,14 +26,7 @@ export function useAudioEffects(meeting: RealtimeKitClient | undefined) {
       denoisedTrack = undefined;
     };
 
-    const applyEffects = async () => {
-      // audioUpdate is emitted while the SDK is still inside enableAudio/disableAudio.
-      // Wait for that call to finish before calling them again.
-      await new Promise((resolve) => setTimeout(resolve));
-
-      // Ignore the audioUpdate events caused by our own disableAudio/enableAudio below
-      if (publishing) return;
-
+    const syncAudioTrack = async () => {
       const { audioEnabled, rawAudioTrack, audioTrack } = meeting.self;
 
       if (!audioEnabled) {
@@ -87,6 +81,26 @@ export function useAudioEffects(meeting: RealtimeKitClient | undefined) {
         publishing = false;
       }
       if (!meeting.self.audioEnabled) stopDenoiser();
+    };
+
+    const applyEffects = async (): Promise<void> => {
+      // audioUpdate is emitted while the SDK is still inside enableAudio/disableAudio.
+      // Wait for that call to finish before calling them again.
+      await new Promise((resolve) => setTimeout(resolve));
+
+      // Do not start a second track swap while one is running
+      if (publishing) {
+        applyAgain = true;
+        return;
+      }
+
+      await syncAudioTrack();
+
+      // A toggle or audioUpdate arrived during the track swap: check the result once more
+      if (applyAgain) {
+        applyAgain = false;
+        await applyEffects();
+      }
     };
 
     const handleAudioUpdate = () => {
