@@ -15,6 +15,7 @@ type CardProps = {
   blogUrl: string;
   usecase: Usecase;
   description: string;
+  thirdParty?: boolean;
 };
 
 const Card = ({
@@ -27,6 +28,7 @@ const Card = ({
     usecase,
     blogUrl,
     description,
+    thirdParty,
   }: CardProps) => {
   const { framework, usecase: selectedUsecase } = useSharedState();
   const toBase64Url = (input: string) => {
@@ -49,6 +51,11 @@ const Card = ({
           <h3 className="!text-lg sm:text-base font-semibold light:text-neutral-900 text-neutral-50">
             {name.replaceAll("-", " ").split(" ").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")}
           </h3>
+          {thirdParty && (
+            <span className="shrink-0 whitespace-nowrap text-orange-400 light:text-orange-600 text-xs font-medium bg-orange-500/30 light:bg-orange-100 px-2 py-1 rounded-full">
+              Third Party
+            </span>
+          )}
           {/* TODO(ikabra): Uncomment later when we add samples for more platforms */}
           {/* <div className="flex items-center gap-1 text-orange-400 light:text-orange-600 text-sm bg-orange-500/30 light:bg-orange-100 px-2 py-1 rounded-full">{platform?.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")} <Icon name={platform} size={14} /></div> */}
         </div>

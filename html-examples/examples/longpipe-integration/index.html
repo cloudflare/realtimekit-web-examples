@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Longpipe Video Effects - RealtimeKit</title>
+    <link rel="stylesheet" href="/longpipe-integration/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit@latest/dist/browser.js"></script>
+  </head>
+  <body>
+    <rtk-meeting id="my-meeting" show-setup-screen="true"></rtk-meeting>
+
+    <dialog id="effects-dialog" aria-labelledby="effects-title">
+      <div class="effects-content">
+        <header class="effects-header">
+          <div>
+            <h2 id="effects-title">Effects</h2>
+            <p data-requires="any">Changes apply as soon as you choose.</p>
+          </div>
+          <button type="button" class="effects-close" aria-label="Close">
+            &times;
+          </button>
+        </header>
+
+        <div class="effects-layout">
+          <div class="effects-column">
+            <p class="effects-notice" data-notice="video" hidden></p>
+            <p class="effects-notice" data-notice="audio" hidden></p>
+            <div class="effects-preview" data-requires="video">
+              <video autoplay muted playsinline></video>
+              <div class="effects-camera-off" hidden>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="28"
+                  height="28"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="6.5" width="12.5" height="11" rx="1.5" />
+                  <path d="M15.5 10.5l5-3v9l-5-3" />
+                  <path d="M4 4l14 16" />
+                </svg>
+                <p>
+                  Your camera is off. Turn it on to see your effect. Everyone in
+                  the meeting will see you too.
+                </p>
+                <button type="button" class="effects-camera-on">
+                  Turn on camera
+                </button>
+              </div>
+            </div>
+
+            <p class="effects-section-title" data-requires="any">
+              Enhancements
+            </p>
+            <div class="effects-toggles" data-requires="any">
+              <label class="effects-toggle" data-requires="video">
+                <span>
+                  <strong>Touch up</strong>
+                  <small>Smooths skin and keeps natural texture</small>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  class="effects-switch"
+                  data-effect="touchup"
+                />
+              </label>
+              <label class="effects-toggle effects-touchup-strength" hidden>
+                <span><small>Touch up strength</small></span>
+                <input
+                  type="range"
+                  class="effects-slider"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  data-effect="touchup-strength"
+                />
+              </label>
+              <label class="effects-toggle" data-requires="video">
+                <span>
+                  <strong>Auto-frame</strong>
+                  <small>Crops and zooms to keep you in frame</small>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  class="effects-switch"
+                  data-effect="reframe"
+                />
+              </label>
+              <label class="effects-toggle" data-requires="audio">
+                <span>
+                  <strong>Noise removal</strong>
+                  <small>Removes background noise from your microphone</small>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  class="effects-switch"
+                  data-effect="denoise"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div class="effects-column" data-requires="video">
+            <p class="effects-section-title">Effects</p>
+            <div class="effects-list"></div>
+
+            <p class="effects-section-title">Backgrounds</p>
+            <div class="backgrounds-list"></div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module">
+      import { defineCustomElements } from 'https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui@latest/loader/index.es2017.js';
+      import { registerAddons } from 'https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui@latest/dist/esm/index.js';
+      import CustomControlbarButton from 'https://cdn.jsdelivr.net/npm/@cloudflare/realtimekit-ui-addons@latest/dist/custom-controlbar-button.js';
+      import { createVideoEffects } from '/longpipe-integration/effects.js';
+      import { createAudioEffects } from '/longpipe-integration/audio-effects.js';
+      import { setupEffectsDialog } from '/longpipe-integration/effects-dialog.js';
+
+      const EFFECTS_ICON =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3l1.8 4.7L16.5 9.5l-4.7 1.8L10 16l-1.8-4.7L3.5 9.5l4.7-1.8L10 3z" /><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9L18 14z" /></svg>';
+
+      const meetingElement = document.getElementById('my-meeting');
+
+      async function initMeeting() {
+        await defineCustomElements();
+        // Mount the meeting before initialization so preset loading precedes addon config.
+        await meetingElement.componentOnReady();
+
+        const searchParams = new URL(window.location.href).searchParams;
+        const authToken = searchParams.get('authToken');
+        if (!authToken) {
+          alert(
+            "An authToken wasn't passed, please pass an authToken in the URL query to join a meeting."
+          );
+          return;
+        }
+        const baseURI =
+          searchParams.get('baseURI') || import.meta.env.VITE_BASE_URL;
+        const logInConsole = searchParams.get('logInConsole') === 'true';
+
+        const meeting = await RealtimeKitClient.init({
+          authToken,
+          baseURI,
+          modules: { devTools: { logs: logInConsole } },
+        });
+
+        Object.assign(window, { meeting });
+
+        const effects = createVideoEffects(meeting);
+        const audioEffects = createAudioEffects(meeting);
+        const openEffectsDialog = setupEffectsDialog({
+          meeting,
+          effects,
+          audioEffects,
+        });
+
+        const effectsButton = new CustomControlbarButton({
+          position: 'left',
+          label: 'Effects',
+          icon: EFFECTS_ICON,
+          onClick: openEffectsDialog,
+          attributes: { 'aria-haspopup': 'dialog' },
+        });
+        meetingElement.meeting = meeting;
+        meetingElement.config = registerAddons([effectsButton], meeting);
+      }
+
+      initMeeting().catch((cause) => {
+        console.error('Unable to initialize the meeting', cause);
+      });
+    </script>
+  </body>
+</html>
