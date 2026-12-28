@@ -15,8 +15,8 @@
 }
 
 /* Active tab styling */
-#audio-tab-btn.bg-\[#2160FD\],
-#video-tab-btn.bg-\[#2160FD\] {
+#audio-tab-btn.bg-\[\#2160FD\],
+#video-tab-btn.bg-\[\#2160FD\] {
   background-color: #2160FD !important;
 }
 
