@@ -58,6 +58,7 @@ pnpm dev         # Local dev (requires .dev.vars with valid REALTIMEKIT_ORG_ID +
 pnpm build       # Production build
 pnpm deploy      # Build + wrangler deploy
 pnpm typecheck   # wrangler types + react-router typegen + tsc
+pnpm lint        # Oxlint with @cloudflare/oxlint-config (oxlint.config.ts)
 pnpm cf-typegen  # Regenerate worker-configuration.d.ts
 ```
 
