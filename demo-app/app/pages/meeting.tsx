@@ -199,9 +199,13 @@ const Meeting = () => {
   };
 
   useEffect(() => {
-    getPresets().then((resp) => {
-      setPresets(resp);
-    });
+    getPresets()
+      .then((resp) => {
+        setPresets(resp);
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to load presets", error);
+      });
   }, []);
 
   if (authURL) {
@@ -428,7 +432,12 @@ const Meeting = () => {
             <button
               type="button"
               disabled={!isValid}
-              onClick={joinMeeting}
+              onClick={() => {
+                joinMeeting().catch((error: unknown) => {
+                  console.error("Failed to join the meeting", error);
+                  setLoading(false);
+                });
+              }}
               className={`w-full rounded-md py-2 font-semibold cursor-pointer transition-colors ${
                 isValid
                   ? "bg-orange-500 text-white"
