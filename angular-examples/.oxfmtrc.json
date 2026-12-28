@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "proseWrap": "always",
+  "sortPackageJson": false,
+  "overrides": [
+    { "files": ["**/*.jsonc"], "options": { "trailingComma": "none" } },
+    // The .editorconfig files in these examples turn off the line length for Markdown.
+    { "files": ["examples/**/*.md"], "options": { "proseWrap": "preserve" } }
+  ]
+}

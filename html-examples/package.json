@@ -1,7 +1,7 @@
 {
   "name": "html-examples",
   "scripts": {
-    "format": "prettier -w examples",
+    "format": "oxfmt examples",
     "update-cloudflare-realtime-deps": "./update-cloudflare-realtime-deps.sh",
     "set-env": "bash scripts/set-env.sh",
     "prebuild": "bash scripts/set-env.sh",
@@ -10,12 +10,8 @@
     "deploy": "wrangler deploy",
     "dev": "npm run prebuild && npx serve examples/default-meeting-ui"
   },
-  "prettier": {
-    "singleQuote": true,
-    "proseWrap": "always"
-  },
   "devDependencies": {
-    "prettier": "^2.8.1"
+    "oxfmt": "0.84.0"
   },
   "dependencies": {
     "serve": "^14.1.2",
