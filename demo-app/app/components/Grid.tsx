@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import { useSharedState } from "~/context/hook";
 import { getList } from "~/utils/utils";
 import Card from "./Card";
-import iconsData from "../components/icons/icons.json";
+import type iconsData from "../components/icons/icons.json";
 
 const Grid = () => {
   const { usecase, framework, search } = useSharedState();

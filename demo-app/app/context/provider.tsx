@@ -25,7 +25,7 @@ export function ContextProvider({ children }: ProviderProps) {
 
   // Sync framework state with current route
   useEffect(() => {
-    const path = location.pathname.substring(1) || "react";
+    const path = location.pathname.slice(1) || "react";
     if (path === "html" || path === "react" || path === "angular") {
       setFramework(path as Framework);
     }
@@ -48,14 +48,14 @@ export function ContextProvider({ children }: ProviderProps) {
 
   // Navigate to the correct page when framework or usecase changes, but only if we're not on /meeting route
   useEffect(() => {
-    const currentPath = location.pathname.substring(1);
+    const currentPath = location.pathname.slice(1);
     if (currentPath.includes("meeting")) return;
     const searchParams = new URLSearchParams(location.search);
     if (usecase) {
       searchParams.set("usecase", usecase);
     }
     const search = searchParams.toString();
-    navigate(`/${framework}${search ? `?${search}` : ""}`, { replace: true });
+    void navigate(`/${framework}${search ? `?${search}` : ""}`, { replace: true });
   }, [framework, usecase, navigate, location.search, location.pathname]);
 
   const value = {

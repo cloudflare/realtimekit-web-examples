@@ -1,6 +1,6 @@
 import React from 'react'
 import type { Framework, Usecase } from "~/context";
-import iconsData from "../components/icons/icons.json";
+import type iconsData from "../components/icons/icons.json";
 import { useSharedState } from "~/context/hook";
 import { Icon } from "../components/icons";
 

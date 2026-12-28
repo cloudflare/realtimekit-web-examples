@@ -12,7 +12,7 @@ const Header = () => {
       className={`
       fixed z-40 top-4 left-0 right-0 flex flex-row items-center gap-8 px-13 py-0`}
     >
-      <Logo className="text-orange-500 light:fill-none cursor-pointer" onClick={() => navigate('/')} />
+      <Logo className="text-orange-500 light:fill-none cursor-pointer" onClick={() => void navigate('/')} />
       <div className="flex-grow flex-row items-center justify-end gap-4 flex text-[#858181] light:text-gray-500">
         <a
           target="_blank"
