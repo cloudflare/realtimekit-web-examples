@@ -18,7 +18,7 @@ export default defineConfig({
     "typescript/array-type": ["error", { default: "array" }],
 
     // Rules this project already enforced that are not in the preset.
-    "eslint/no-unused-vars": ["error", { args: "after-used", argsIgnorePattern: "^_" }],
+    "eslint/no-unused-vars": ["error", { args: "after-used" }],
     "react/only-export-components": ["error", { allowConstantExport: true }],
     "typescript/no-namespace": "error",
     "typescript/no-this-alias": "error",
