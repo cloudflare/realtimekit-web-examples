@@ -18,7 +18,11 @@ export default defineConfig({
     "typescript/array-type": ["error", { default: "array" }],
 
     // Rules this project already enforced that are not in the preset.
-    "eslint/no-unused-vars": ["error", { args: "after-used" }],
+    // Oxlint ignores a `_` prefix by default. `^$` matches no name, so those are reported too.
+    "eslint/no-unused-vars": [
+      "error",
+      { args: "after-used", argsIgnorePattern: "^$", varsIgnorePattern: "^$" },
+    ],
     "react/only-export-components": ["error", { allowConstantExport: true }],
     "typescript/no-namespace": "error",
     "typescript/no-this-alias": "error",
