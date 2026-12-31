@@ -64,7 +64,7 @@ cd demo-app && pnpm dev
 
 ## CONVENTIONS
 
-- **pnpm only** — `preinstall` hook blocks npm/yarn; CI uses `--frozen-lockfile`
+- **pnpm only** — `preinstall` hook blocks npm/yarn; CI installs with `vp install --frozen-lockfile`, which runs pnpm
 - Each example is **fully self-contained**: own `package.json`, `tsconfig.json`, `vite.config.ts`, `node_modules`. No cross-example sharing.
 - React/HTML example Vite configs set `base: '/<example-name>/'` — required for sub-path deployment under shared Cloudflare Worker
 - SDK version pins in `package.json` are **not the source of truth** — `update-cloudflare-realtime-deps.sh` overwrites them at build time from npm registry

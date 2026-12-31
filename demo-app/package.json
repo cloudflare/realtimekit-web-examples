@@ -7,8 +7,8 @@
     "dev": "react-router dev",
     "build": "react-router build",
     "lint": "vp lint",
-    "preview": "pnpm run build && vite preview",
-    "deploy": "pnpm run build && wrangler deploy",
+    "preview": "vp run build && vite preview",
+    "deploy": "vp run build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "typecheck": "pnpm run cf-typegen && react-router typegen && tsc -b",
     "postinstall": "pnpm run typecheck"
