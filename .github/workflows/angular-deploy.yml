@@ -19,24 +19,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 11.28.2
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
           node-version: '24'
-          cache: 'pnpm'
-          cache-dependency-path: '**/pnpm-lock.yaml'
+          run-install: false
 
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
         working-directory: ./
 
       - name: Build
-        run: pnpm run build
+        run: vp run build
         working-directory: ./angular-examples
         env:
           CLOUDFLARE_ENV: production # for vite.config.ts to figure out which environment to build for
