@@ -122,7 +122,7 @@ The gallery catalog is **hardcoded** (not auto-discovered). To add a new example
 | `pnpm dev` | Start local development server |
 | `pnpm build` | Production build |
 | `pnpm deploy` | Build and deploy to Cloudflare Workers |
-| `pnpm lint` | Run ESLint |
+| `pnpm lint` | Lint and type check with Vite+ (`vp lint`) |
 | `pnpm preview` | Build and preview locally |
 | `pnpm typecheck` | Run Wrangler typegen + React Router typegen + TypeScript |
 | `pnpm cf-typegen` | Regenerate `worker-configuration.d.ts` from Wrangler config |

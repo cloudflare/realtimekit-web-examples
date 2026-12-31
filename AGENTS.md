@@ -17,6 +17,7 @@ realtimekit-web-examples/
 ├── demo-app/                  # Gallery portal (React Router 7 SSR) → examples.realtime.cloudflare.com
 ├── recording-sdk-app-examples/ # 8 recording SDK examples (4 React + 4 Angular) → deployed as individual Cloudflare Workers
 ├── pnpm-workspace.yaml        # Workspace definitions
+├── vite.config.ts             # Vite+ config: lint and type check of demo-app, `format` options of the example directories
 └── .github/workflows/         # 9 CI/CD workflows (staging + prod per framework)
 ```
 
@@ -50,6 +51,12 @@ cd react-examples && npm run build && npm run deploy
 
 # Update SDK to latest for a workspace
 cd react-examples && ./update-cloudflare-realtime-deps.sh --env prod
+
+# Lint and type check the gallery (needs an install first, which generates types)
+pnpm check
+
+# Format one example directory
+cd react-examples && pnpm format
 
 # Run the gallery portal locally (requires .env)
 cd demo-app && pnpm dev

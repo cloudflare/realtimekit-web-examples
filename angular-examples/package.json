@@ -7,11 +7,10 @@
     "update-cloudflare-realtime-deps": "./update-cloudflare-realtime-deps.sh",
     "build": "bash -c 'npm run update-cloudflare-realtime-deps -- \"$@\" && npm i && npm run build --workspaces --if-present' -- \"$@\"",
     "postbuild": "./postbuild.sh",
-    "format": "oxfmt .",
+    "format": "vp fmt",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "oxfmt": "0.84.0",
     "wrangler": "^4.19.2"
   },
   "dependencies": {

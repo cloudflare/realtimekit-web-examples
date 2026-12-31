@@ -1,7 +1,7 @@
 {
   "name": "html-examples",
   "scripts": {
-    "format": "oxfmt examples",
+    "format": "vp fmt examples",
     "update-cloudflare-realtime-deps": "./update-cloudflare-realtime-deps.sh",
     "set-env": "bash scripts/set-env.sh",
     "prebuild": "bash scripts/set-env.sh",
@@ -9,9 +9,6 @@
     "postbuild": "./postbuild.sh",
     "deploy": "wrangler deploy",
     "dev": "npm run prebuild && npx serve examples/default-meeting-ui"
-  },
-  "devDependencies": {
-    "oxfmt": "0.84.0"
   },
   "dependencies": {
     "serve": "^14.1.2",

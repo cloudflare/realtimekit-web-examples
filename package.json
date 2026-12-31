@@ -3,11 +3,15 @@
   "private": true,
   "packageManager": "pnpm@11.28.2",
   "scripts": {
+    "check": "vp check",
+    "check:fix": "vp check --fix",
     "install-all": "corepack pnpm -r install",
     "preinstall": "npx only-allow pnpm",
     "sync-root-deps": "corepack pnpm install --lockfile-only --ignore-scripts"
   },
   "devDependencies": {
-    "pnpm": "11.28.2"
+    "@cloudflare/oxlint-config": "0.4.0",
+    "pnpm": "11.28.2",
+    "vite-plus": "1.12.0"
   }
 }
