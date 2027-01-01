@@ -5,18 +5,13 @@
   ],
   "scripts": {
     "update-cloudflare-realtime-deps": "./update-cloudflare-realtime-deps.sh",
-    "build": "bash -c 'npm run update-cloudflare-realtime-deps -- \"$@\" && npm i && npm run build --workspaces --if-present' -- \"$@\"",
+    "build": "bash -c 'npm run update-cloudflare-realtime-deps -- \"$@\" && npm i && vp run --fail-if-no-match --filter \"./examples/*\" build' -- \"$@\"",
     "postbuild": "./postbuild.sh",
-    "format": "prettier -w .",
+    "format": "vp fmt",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "prettier": "^2.8.0",
     "wrangler": "^4.19.2"
-  },
-  "prettier": {
-    "singleQuote": true,
-    "proseWrap": "always"
   },
   "dependencies": {
     "@cloudflare/kv-asset-handler": "^0.4.0"

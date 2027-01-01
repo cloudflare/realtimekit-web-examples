@@ -1,7 +1,7 @@
 import reactExamples from './react';
 import angularExamples from './angular';
 import vanillaExamples from './vanilla';
-import { type Framework, type Usecase } from '~/context/index';
+import type { Framework, Usecase } from '~/context/index';
 
 type AddParticipantResponse = {
   message?: string;

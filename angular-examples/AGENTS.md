@@ -28,7 +28,7 @@ angular-examples/
 - `experimentalDecorators: true` + `strictTemplates: true` enforced across all examples
 - Build uses Angular CLI (`ng build` via `@angular-devkit/build-angular:browser`) — no Vite
 - Bundle budgets are high: 4 MB initial warning / 5 MB error — expected for SDK-heavy apps
-- Prettier v2 (inline config in `package.json`) — not v3 like the rest of the repo
+- `npm run format` runs Oxfmt (`vp fmt`), with the options from the root `vite.config.ts`
 
 ## SDK PACKAGES
 

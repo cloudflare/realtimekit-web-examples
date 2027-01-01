@@ -1,6 +1,6 @@
 import React from "react";
 import { Icon } from "./icons";
-import iconsData from "../components/icons/icons.json";
+import type iconsData from "../components/icons/icons.json";
 import { useSharedState } from "~/context/hook";
 import { getPresetName } from "~/utils/utils";
 import type { Usecase } from "~/context";
@@ -42,7 +42,7 @@ const Card = ({
     >
       <div className="w-full h-40">
         {
-          picture ? <img src={picture} className="w-full h-full object-cover" /> : <div className="w-full h-full bg-neutral-200"></div>
+          picture ? <img src={picture} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full bg-neutral-200"></div>
         }
       </div>
       
