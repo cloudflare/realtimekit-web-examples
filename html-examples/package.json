@@ -5,7 +5,7 @@
     "update-cloudflare-realtime-deps": "./update-cloudflare-realtime-deps.sh",
     "set-env": "bash scripts/set-env.sh",
     "prebuild": "bash scripts/set-env.sh",
-    "build": "bash -c 'npm run prebuild && npm run update-cloudflare-realtime-deps -- \"$@\" && npm run postbuild' -- \"$@\"",
+    "build": "./update-cloudflare-realtime-deps.sh",
     "postbuild": "./postbuild.sh",
     "deploy": "wrangler deploy",
     "dev": "npm run prebuild && npx serve examples/default-meeting-ui"
